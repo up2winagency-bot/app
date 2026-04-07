@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-vino: #511020;
+  --color-brand-vainilla: #E9EBC3;
+  --color-brand-mandarina: #ED6C2E;
+  --color-brand-azul-cielo: #A0C9E0;
+
+  /* Colores de Interfaz Refinados (Menos agresivos) */
+  --color-agency-bg: #140408; 
+  --color-agency-card: #1D060C; 
+  --color-agency-border: #3D0C18; 
+  --color-brand-mandarina-muted: rgba(237, 108, 46, 0.15); 
+  --color-brand-text: #E9EBC3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-agency-bg);
+    color: var(--color-brand-vainilla);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom scrollbars for a sleek look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-vino);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-mandarina);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-azul-cielo);
+}
+
+/* -------------------------------------------------------------------------- */
+/* PRESENTATION MODE: @media print (High Fidelity Slides)                     */
+/* -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body {
+    background-color: #140408 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Force background colors to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Container for the slides */
+  #printable-report {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide UI elements */
+  .print-hidden, [role="navigation"], button, .no-scrollbar {
+    display: none !important;
+  }
+
+  /* Ensure text is readable and colors are crisp */
+  h1, h2, h3, p, span {
+    color: inherit !important;
+  }
+
+  /* Background forcing */
+  .bg-\[var\(--color-agency-bg\)\] { background-color: #140408 !important; }
+  .bg-\[var\(--color-agency-card\)\] { background-color: #1D060C !important; }
 }
